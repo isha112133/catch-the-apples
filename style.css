@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+  z-index: 1000;
+}
+
+.game-container {
+  position: relative;
+  z-index: 0;
+  width: 360px;
+  height: 520px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.hud {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 14px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+#player {
+  position: absolute;
+  z-index: 10;
+  bottom: 18px;
+  left: 50%;
+  width: 90px;
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 0 0 18px 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    #c49b63 0px,
+    #c49b63 6px,
+    #b08952 6px,
+    #b08952 10px
+  );
+  box-shadow: inset 0 -6px 8px rgba(0, 0, 0, 0.25),
+    0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+#player::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 10px;
+  background: linear-gradient(135deg, #e0b97a, #b8894c);
+  border-radius: 16px;
+}
+
+.apple {
+  position: absolute;
+  top: -20px;
+  width: 22px;
+  height: 22px;
+  z-index: 5;
+  background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c);
+  border-radius: 50%;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.apple::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 3px;
+  height: 6px;
+  background: #4e342e;
+  transform: translateX(-50%);
+}
+
+.apple::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 55%;
+  width: 8px;
+  height: 4px;
+  background: #2e7d32;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-20deg);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #00e5ff;
+  color: #000;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.game-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: shimmer 6s infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.tree {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trunk {
+  position: absolute;
+  bottom: -10%;
+  left: 50%;
+  width: 14%;
+  height: 100%;
+  background: linear-gradient(#6d4c41, #3e2723);
+  transform: translateX(-50%);
+  border-radius: 0 0 18px 18px;
+}
+
+.leaves {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 100%;
+  height: 80%;
+  background: radial-gradient(circle at top, #4caf50, #1b5e20);
+  border-radius: 0 0 50% 50%;
+  transform: translateX(-50%);
+}
